@@ -1,12 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Hamburger Palace</title>
-    </head>
-    <body>
-        <header>
-            <h1>Hamburger Palace</h1>
-        </header>
-        
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Texas Hamburger Palace serves fresh, made-to-order burgers and classic Texas favorites in Houston.">
+    <title>Texas Hamburger Palace | Houston Burgers</title>
+    <link rel="stylesheet" href="styles/home.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="home.html" aria-label="Texas Hamburger Palace home">
+            <span class="brand-mark" aria-hidden="true">HP</span>
+            <span>Texas Hamburger Palace</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+            <span></span><span></span><span></span>
+            <span class="sr-only">Toggle navigation</span>
+        </button>
+
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+            <a href="home.html" aria-current="page">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">Houston's neighborhood burger joint</p>
+                <h1 id="hero-title">Big Texas flavor.<br>Fresh off the grill.</h1>
+                <p class="hero-lead">Juicy burgers, crisp fries, and no-nonsense hospitality. Made fresh when you order.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="menu.html">View the menu</a>
+                    <a class="button button-secondary" href="tel:+17139815151">Call (713) 981-5151</a>
+                </div>
+            </div>
+
+            <figure class="hero-image">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=85" alt="Fresh hamburger with lettuce, tomato, cheese, and fries">
+                <figcaption>
+                    <span>Fresh</span>
+                    <strong>Made to order</strong>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="favorites" aria-labelledby="favorites-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Palace favorites</p>
+                    <h2 id="favorites-title">Pick your craving</h2>
+                </div>
+                <a class="text-link" href="menu.html">See full menu <span aria-hidden="true">&#8594;</span></a>
+            </div>
+
+            <div class="card-grid">
+                <article class="food-card">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80" alt="Classic cheeseburger" loading="lazy">
+                    <div class="food-card-copy">
+                        <p class="card-kicker">The classic</p>
+                        <h3>Palace Cheeseburger</h3>
+                        <p>Beef patty, American cheese, lettuce, tomato, pickles, and Palace sauce.</p>
+                    </div>
+                </article>
+
+                <article class="food-card">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80" alt="Fresh fries and burger sides" loading="lazy">
+                    <div class="food-card-copy">
+                        <p class="card-kicker">Golden &amp; crisp</p>
+                        <h3>Fries &amp; Sides</h3>
+                        <p>Hot fries, onion rings, and the right extras to round out every tray.</p>
+                    </div>
+                </article>
+
+                <article class="food-card">
+                    <img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=900&q=80" alt="Cold fountain drink" loading="lazy">
+                    <div class="food-card-copy">
+                        <p class="card-kicker">Ice cold</p>
+                        <h3>Fountain Drinks</h3>
+                        <p>Help yourself to our self-serve fountain with refills that keep on coming.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="visit-strip" aria-label="Visit information">
+            <div>
+                <p class="eyebrow">Come hungry</p>
+                <h2>We'll save you a seat.</h2>
+            </div>
+            <div class="visit-detail">
+                <span>Location</span>
+                <strong>5757 Ranchester<br>Houston, TX 77036</strong>
+            </div>
+            <div class="visit-detail">
+                <span>Today's hours</span>
+                <strong>Mon-Fri 10:30 AM-5 PM<br>Sat 11 AM-4 PM</strong>
+            </div>
+            <a class="button button-light" href="contactus.html">Get directions</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p><strong>Texas Hamburger Palace</strong></p>
+        <p>Fresh. Quality. Value. Delicious.</p>
+        <p>&copy; 2026 Texas Hamburger Palace</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mainNav = document.querySelector('.main-nav');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', String(!isOpen));
+            mainNav.classList.toggle('is-open', !isOpen);
+        });
+    </script>
+</body>
+</html>
