@@ -1,0 +1,312 @@
+/* Contact Us - Texas Hamburger Palace */
+
+:root {
+    --red: #b3261e;
+    --red-dark: #8c1c16;
+    --mustard: #f2b632;
+    --cream: #fff8ec;
+    --charcoal: #2b2523;
+    --muted: #5e5550;
+    --radius: 14px;
+    --shadow: 0 6px 20px rgba(43, 37, 35, 0.12);
+    --font-head: "Oswald", "Arial Narrow", Impact, sans-serif;
+    --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-head);
+    line-height: 1.25;
+}
+
+.contact__nav {
+    background: var(--charcoal);
+    padding: 1.25rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.contact__brand {
+    color: var(--mustard);
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.contact__nav nav {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.contact__nav nav a {
+    color: var(--cream);
+    text-decoration: none;
+    font-family: var(--font-head);
+    text-transform: uppercase;
+}
+
+.contact__nav nav a:hover,
+.contact__nav nav a[aria-current="page"] {
+    color: var(--mustard);
+}
+
+.contact {
+    padding: 4rem 1.25rem;
+}
+
+.contact__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact__header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 3rem;
+}
+
+.contact__eyebrow {
+    display: inline-block;
+    padding: .2rem .8rem;
+    background: var(--mustard);
+    color: var(--charcoal);
+    font-family: var(--font-head);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: .85rem;
+    border-radius: 999px;
+}
+
+.contact__header h1 {
+    margin: .5rem 0 1rem;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    color: var(--red);
+    text-transform: uppercase;
+}
+
+.contact__header p {
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin: 0;
+}
+
+.contact__info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 3.5rem;
+}
+
+.contact__card {
+    background: #ffffff;
+    padding: 2rem 1.25rem;
+    text-align: center;
+    border-radius: var(--radius);
+    border-top: 5px solid var(--red);
+    box-shadow: var(--shadow);
+}
+
+.contact__icon {
+    display: block;
+    font-size: 2.25rem;
+    margin-bottom: .5rem;
+}
+
+.contact__card h2 {
+    color: var(--red);
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    margin: 0 0 1rem;
+}
+
+.contact__card p {
+    color: var(--muted);
+    margin: .5rem 0;
+}
+
+.contact__phone a {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-decoration: none;
+}
+
+.contact__phone a:hover {
+    text-decoration: underline;
+}
+
+.contact__hours {
+    margin: 0;
+}
+
+.contact__hours dt {
+    font-weight: 700;
+    margin-top: .75rem;
+}
+
+.contact__hours dd {
+    color: var(--muted);
+    margin: 0;
+}
+
+.contact__btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .7rem 1.4rem;
+    background: var(--red);
+    color: #ffffff;
+    font-family: var(--font-head);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--red);
+    border-radius: 999px;
+    transition: background .2s, transform .2s;
+}
+
+.contact__btn:hover {
+    background: var(--red-dark);
+    border-color: var(--red-dark);
+    transform: translateY(-2px);
+}
+
+body a:focus-visible {
+    outline: 3px solid var(--mustard);
+    outline-offset: 3px;
+}
+
+.contact__location {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.contact__subtitle {
+    font-size: 1.9rem;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.contact__subtitle::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    margin: .6rem auto 0;
+    background: var(--mustard);
+    border-radius: 2px;
+}
+
+.contact__location p {
+    color: var(--muted);
+}
+
+.contact__location iframe {
+    display: block;
+    width: 100%;
+    height: 380px;
+    border: 4px solid #ffffff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.contact__social {
+    background: var(--charcoal);
+    color: var(--cream);
+    text-align: center;
+    padding: 2rem;
+    border-radius: var(--radius);
+}
+
+.contact__social h2 {
+    color: var(--mustard);
+    text-transform: uppercase;
+    margin: 0 0 .75rem;
+}
+
+.contact__footer {
+    background: var(--charcoal);
+    color: var(--cream);
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.contact__footer h2 {
+    color: var(--mustard);
+    text-transform: uppercase;
+    margin: 0 0 .75rem;
+}
+
+.contact__footer p {
+    margin: .25rem 0;
+}
+
+.contact__footer a {
+    color: var(--cream);
+}
+
+@media (max-width: 900px) {
+    .contact__info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact__card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .contact__nav {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact {
+        padding: 2.5rem 1rem;
+    }
+
+    .contact__info {
+        grid-template-columns: 1fr;
+    }
+
+    .contact__nav nav {
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .contact__brand {
+        text-align: center;
+    }
+
+    .contact__location iframe {
+        height: 280px;
+    }
+
+    .contact__card {
+        padding: 1.5rem 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact__btn {
+        transition: none;
+    }
+
+    .contact__btn:hover {
+        transform: none;
+    }
+}
