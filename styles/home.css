@@ -243,6 +243,138 @@ a { color: inherit; }
 .site-footer p { margin: 0; }
 .site-footer strong { color: var(--white); }
 
+.chat-widget {
+  position: fixed;
+  z-index: 100;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.chat-launcher {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px 6px 7px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 0 10px 30px rgba(40, 34, 31, 0.28);
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.chat-launcher:hover { background: var(--red-dark); }
+.chat-launcher-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mustard);
+  color: var(--ink);
+  font-size: 14px;
+}
+.chat-panel {
+  width: min(360px, calc(100vw - 32px));
+  height: 480px;
+  overflow: hidden;
+  border: 1px solid rgba(40, 34, 31, 0.16);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: 0 16px 50px rgba(40, 34, 31, 0.26);
+}
+.chat-header {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--red);
+  color: var(--white);
+}
+.chat-header h2 { margin: 2px 0 0; font-family: "Oswald", sans-serif; font-size: 22px; }
+.chat-status { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--cream); font-size: 13px; }
+.chat-status span { width: 8px; height: 8px; border-radius: 50%; background: #7ad17a; }
+.chat-close {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+.chat-messages {
+  height: 248px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  background: var(--cream);
+}
+.chat-message {
+  max-width: 82%;
+  width: fit-content;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.chat-message--bot { align-self: flex-start; background: var(--white); border: 1px solid rgba(40, 34, 31, 0.12); }
+.chat-message--user { align-self: flex-end; background: var(--ink); color: var(--white); }
+.chat-suggestions {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(40, 34, 31, 0.08);
+}
+.chat-suggestions button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--red);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--red);
+  font-weight: 700;
+  cursor: pointer;
+}
+.chat-suggestions button:hover { background: var(--cream); }
+.chat-form { height: 92px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 12px; }
+.chat-form input {
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(40, 34, 31, 0.24);
+  border-radius: 4px;
+  font: inherit;
+}
+.chat-form input:focus { outline: 3px solid rgba(233, 183, 46, 0.55); border-color: var(--ink); }
+.chat-form button {
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--red);
+  color: var(--white);
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.chat-form button:hover { background: var(--red-dark); }
+
 @media (max-width: 980px) {
   .hero { grid-template-columns: 52% 48%; min-height: 560px; }
   .hero-image img { min-height: 560px; }
@@ -304,6 +436,10 @@ a { color: inherit; }
 }
 
 @media (max-width: 430px) {
+  .chat-widget { right: 12px; bottom: 12px; }
+  .chat-launcher { width: 52px; padding: 6px; }
+  .chat-launcher > span:last-child { display: none; }
+  .chat-panel { height: min(480px, calc(100vh - 24px)); }
   .brand span:last-child { max-width: 190px; }
   .hero-actions { width: 100%; }
   .hero-actions .button { width: 100%; }

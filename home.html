@@ -111,6 +111,41 @@
         <p>&copy; 2026 Texas Hamburger Palace</p>
     </footer>
 
+    <aside class="chat-widget" aria-label="Texas Hamburger Palace chat">
+        <section class="chat-panel" id="chat-panel" aria-labelledby="chat-title" hidden>
+            <header class="chat-header">
+                <div>
+                    <p class="chat-status"><span aria-hidden="true"></span> Online</p>
+                    <h2 id="chat-title">Palace Assistant</h2>
+                </div>
+                <button class="chat-close" type="button" aria-label="Close chat">&times;</button>
+            </header>
+
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+                <div class="chat-message chat-message--bot">
+                    Hi! I can help with menu, hours, and location questions.
+                </div>
+            </div>
+
+            <div class="chat-suggestions" aria-label="Suggested questions">
+                <button type="button" data-question="What are your hours?">Hours</button>
+                <button type="button" data-question="Where are you located?">Location</button>
+                <button type="button" data-question="Show me popular menu items">Popular items</button>
+            </div>
+
+            <form class="chat-form" id="chat-form">
+                <label class="sr-only" for="chat-input">Type a message</label>
+                <input id="chat-input" name="message" type="text" placeholder="Type a message..." autocomplete="off" required>
+                <button type="submit">Send</button>
+            </form>
+        </section>
+
+        <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel">
+            <span class="chat-launcher-icon" aria-hidden="true">HP</span>
+            <span>Chat with us</span>
+        </button>
+    </aside>
+
     <script>
         const menuToggle = document.querySelector('.menu-toggle');
         const mainNav = document.querySelector('.main-nav');
@@ -119,6 +154,70 @@
             const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
             menuToggle.setAttribute('aria-expanded', String(!isOpen));
             mainNav.classList.toggle('is-open', !isOpen);
+        });
+
+        const chatLauncher = document.querySelector('.chat-launcher');
+        const chatPanel = document.querySelector('.chat-panel');
+        const chatClose = document.querySelector('.chat-close');
+        const chatForm = document.querySelector('#chat-form');
+        const chatInput = document.querySelector('#chat-input');
+        const chatMessages = document.querySelector('#chat-messages');
+        const chatSuggestions = document.querySelector('.chat-suggestions');
+
+        const setChatOpen = (isOpen) => {
+            chatPanel.hidden = !isOpen;
+            chatLauncher.setAttribute('aria-expanded', String(isOpen));
+            chatLauncher.hidden = isOpen;
+            if (isOpen) chatInput.focus();
+        };
+
+        const addMessage = (text, sender) => {
+            const message = document.createElement('div');
+            message.className = `chat-message chat-message--${sender}`;
+            message.textContent = text;
+            chatMessages.appendChild(message);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        const getChatResponse = (question) => {
+            const text = question.toLowerCase();
+
+            if (text.includes('hour') || text.includes('open')) {
+                return 'We are open Monday-Friday from 10:30 AM-5:00 PM and Saturday from 11:00 AM-4:00 PM.';
+            }
+            if (text.includes('where') || text.includes('located') || text.includes('address') || text.includes('direction')) {
+                return 'We are at 5757 Ranchester, Houston, TX 77036, near the corner of Harwin and Ranchester.';
+            }
+            if (text.includes('popular') || text.includes('menu') || text.includes('burger')) {
+                return 'Guest favorites include the Palace Cheeseburger, hot fries and onion rings, plus ice-cold fountain drinks.';
+            }
+            if (text.includes('phone') || text.includes('call') || text.includes('contact')) {
+                return 'Call us at (713) 981-5151 or use the Contact page for directions and more information.';
+            }
+            return 'I can help with menu items, hours, location, and phone details. What would you like to know?';
+        };
+
+        const submitQuestion = (question) => {
+            const cleanQuestion = question.trim();
+            if (!cleanQuestion) return;
+
+            addMessage(cleanQuestion, 'user');
+            chatInput.value = '';
+
+            window.setTimeout(() => {
+                addMessage(getChatResponse(cleanQuestion), 'bot');
+            }, 300);
+        };
+
+        chatLauncher.addEventListener('click', () => setChatOpen(true));
+        chatClose.addEventListener('click', () => setChatOpen(false));
+        chatForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            submitQuestion(chatInput.value);
+        });
+        chatSuggestions.addEventListener('click', (event) => {
+            const suggestion = event.target.closest('[data-question]');
+            if (suggestion) submitQuestion(suggestion.dataset.question);
         });
     </script>
 </body>
