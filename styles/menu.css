@@ -1,8 +1,0 @@
-.site-header {
-  min-height: 78px;
-  padding: 12px clamp(20px, 5vw, 72px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--cream);
-  border-bottom: 1px solid rgba(40, 34, 31, 0.12);
