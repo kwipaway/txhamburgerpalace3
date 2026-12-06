@@ -1,12 +1,32 @@
-<!DOCTYPE html> <!--Test 2-->
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu</title>
+    <title>Menu | Texas Hamburger Palace</title>
     <link rel="stylesheet" href="styles/menu.css">
 </head>
+
 <body>
+    <header class="site-header">
+        <a class="brand" href="home.html" aria-label="Texas Hamburger Palace home">
+            <span class="brand-mark" aria-hidden="true">HP</span>
+            <span>Texas Hamburger Palace</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+            <span></span><span></span><span></span>
+            <span class="sr-only">Toggle navigation</span>
+        </button>
+
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+            <a href="home.html" aria-current="page">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact</a>
+        </nav>
+    </header>
     
 </body>
+
 </html>
