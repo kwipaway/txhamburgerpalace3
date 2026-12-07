@@ -342,7 +342,9 @@ main .frontMenuImg {
 .menu-options {
     margin-top: 16px;
     padding: 16px 18px;
-    background: #ffffff;
+    border: 2px solid rgba(43, 37, 35, 0.12);
+    border-radius: 12px;
+    background: #fff;
 }
 
 .menu-options h3,
