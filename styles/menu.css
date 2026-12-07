@@ -291,6 +291,53 @@ main .frontMenuImg {
     color: #5e5550;
 }
 
+.menu-extras {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.menu-extra-box {
+    padding: 18px;
+    border: 2px solid rgba(43, 37, 35, 0.16);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.menu-extra-box h3 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--mustard);
+    color: var(--red);
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-size: 21px;
+    text-transform: uppercase;
+}
+
+.menu-extra-box ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-extra-box li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(43, 37, 35, 0.1);
+}
+
+.menu-extra-box li:last-child {
+    border-bottom: 0;
+}
+
+.menu-extra-box li strong {
+    flex-shrink: 0;
+    color: var(--red);
+}
+
 .menu-options {
     margin-top: 16px;
     padding: 16px 18px;
@@ -366,6 +413,10 @@ main .frontMenuImg {
     }
 
     .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-extras {
         grid-template-columns: 1fr;
     }
 
