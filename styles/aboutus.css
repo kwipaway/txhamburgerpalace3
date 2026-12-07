@@ -12,6 +12,9 @@
   --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+{
+    box-sizing: border-box;
+}
 body {
     margin: 0;
     background: var(--cream);
