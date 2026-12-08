@@ -60,7 +60,7 @@
 
             <div class="card-grid">
                 <article class="food-card">
-                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80" alt="Classic cheeseburger" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=85" alt="Fresh hamburger with lettuce, tomato, cheese, and fries" loading="lazy">
                     <div class="food-card-copy">
                         <p class="card-kicker">The classic</p>
                         <h3>Palace Cheeseburger</h3>
@@ -69,20 +69,20 @@
                 </article>
 
                 <article class="food-card">
-                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80" alt="Fresh fries and burger sides" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=80" alt="Regular French fries served on a plate" loading="lazy">
                     <div class="food-card-copy">
                         <p class="card-kicker">Golden &amp; crisp</p>
-                        <h3>Fries &amp; Sides</h3>
-                        <p>Hot fries, onion rings, and the right extras to round out every tray.</p>
+                        <h3>Regular French Fries</h3>
+                        <p>Hot, crisp regular French fries served on a plate as the perfect side.</p>
                     </div>
                 </article>
 
                 <article class="food-card">
-                    <img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=900&q=80" alt="Cold fountain drink" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=900&q=80" alt="Cold soda in a glass cup" loading="lazy">
                     <div class="food-card-copy">
                         <p class="card-kicker">Ice cold</p>
-                        <h3>Fountain Drinks</h3>
-                        <p>Help yourself to our self-serve fountain with refills that keep on coming.</p>
+                        <h3>Soda</h3>
+                        <p>Enjoy an ice-cold soda in a glass cup with your meal.</p>
                     </div>
                 </article>
             </div>
@@ -131,6 +131,9 @@
                 <button type="button" data-question="What are your hours?">Hours</button>
                 <button type="button" data-question="Where are you located?">Location</button>
                 <button type="button" data-question="Show me popular menu items">Popular items</button>
+                <button type="button" data-question="Do you offer catering?">Catering</button>
+                <button type="button" data-question="Do you offer takeout?">Takeout</button>
+                <button type="button" data-question="Tell me about Texas Hamburger Day">Texas Hamburger Day</button>
             </div>
 
             <form class="chat-form" id="chat-form">
@@ -182,6 +185,15 @@
         const getChatResponse = (question) => {
             const text = question.toLowerCase();
 
+            if (text.includes('cater') || text.includes('catering')) {
+                return 'Yes, we offer catering! Please call (713) 981-5151 to discuss your event and menu needs.';
+            }
+            if (text.includes('takeout') || text.includes('take out') || text.includes('to go')) {
+                return 'Yes, we do offer takeout. Call us at (713) 981-5151 to place or ask about an order.';
+            }
+            if (text.includes('hamburger day') || text.includes('bill clements') || text.includes('history') || text.includes('historical')) {
+                return 'Texas Hamburger Day was proclaimed by Governor Bill Clements, honoring the burger as a beloved Texas food tradition.';
+            }
             if (text.includes('hour') || text.includes('open')) {
                 return 'We are open Monday-Friday from 10:30 AM-5:00 PM and Saturday from 11:00 AM-4:00 PM.';
             }
@@ -189,7 +201,7 @@
                 return 'We are at 5757 Ranchester, Houston, TX 77036, near the corner of Harwin and Ranchester.';
             }
             if (text.includes('popular') || text.includes('menu') || text.includes('burger')) {
-                return 'Guest favorites include the Palace Cheeseburger, hot fries and onion rings, plus ice-cold fountain drinks.';
+                return 'Guest favorites include the Palace Cheeseburger, regular French fries, and ice-cold soda.';
             }
             if (text.includes('phone') || text.includes('call') || text.includes('contact')) {
                 return 'Call us at (713) 981-5151 or use the Contact page for directions and more information.';
