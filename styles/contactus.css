@@ -31,41 +31,6 @@ h1, h2, h3 {
     line-height: 1.25;
 }
 
-.contact__nav {
-    background: var(--charcoal);
-    padding: 1.25rem 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-}
-
-.contact__brand {
-    color: var(--mustard);
-    font-family: var(--font-head);
-    font-size: 1.5rem;
-    text-transform: uppercase;
-    text-decoration: none;
-}
-
-.contact__nav nav {
-    display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-}
-
-.contact__nav nav a {
-    color: var(--cream);
-    text-decoration: none;
-    font-family: var(--font-head);
-    text-transform: uppercase;
-}
-
-.contact__nav nav a:hover,
-.contact__nav nav a[aria-current="page"] {
-    color: var(--mustard);
-}
-
 .contact {
     padding: 4rem 1.25rem;
 }
@@ -269,9 +234,6 @@ body a:focus-visible {
         grid-column: 1 / -1;
     }
 
-    .contact__nav {
-        flex-direction: column;
-    }
 }
 
 @media (max-width: 600px) {
@@ -281,15 +243,6 @@ body a:focus-visible {
 
     .contact__info {
         grid-template-columns: 1fr;
-    }
-
-    .contact__nav nav {
-        justify-content: center;
-        gap: 1rem;
-    }
-
-    .contact__brand {
-        text-align: center;
     }
 
     .contact__location iframe {

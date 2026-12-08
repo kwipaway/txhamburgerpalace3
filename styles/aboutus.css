@@ -12,6 +12,8 @@
   --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+body { margin: 0; }
+
 .about {
   background: var(--cream);
   color: var(--charcoal);

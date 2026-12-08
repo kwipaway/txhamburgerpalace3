@@ -9,21 +9,26 @@
     <title>Contact Us | Texas Hamburger Palace</title>
 
     <link rel="stylesheet" href="styles/contactus.css">
+    <link rel="stylesheet" href="styles/site-header.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 </head>
 
 <body>
 
-    <header class="contact__nav">
-        <a class="contact__brand" href="home.html">
-            Texas Hamburger Palace
+    <header class="site-header">
+        <a class="brand" href="home.html" aria-label="Texas Hamburger Palace home">
+            <span class="brand-mark" aria-hidden="true">HP</span>
+            <span>Texas Hamburger Palace</span>
         </a>
-
-        <nav aria-label="Main navigation">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+            <span></span><span></span><span></span>
+            <span class="sr-only">Toggle navigation</span>
+        </button>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
             <a href="home.html">Home</a>
             <a href="menu.html">Menu</a>
             <a href="aboutus.html">About Us</a>
-            <a href="contactus.html" aria-current="page">Contact Us</a>
+            <a href="contactus.html" aria-current="page">Contact</a>
         </nav>
     </header>
 
@@ -122,5 +127,6 @@
         <p>&copy; 2026 Texas Hamburger Palace</p>
     </footer>
 
+    <script src="site-header.js"></script>
 </body>
 </html>

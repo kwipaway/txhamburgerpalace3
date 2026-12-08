@@ -6,6 +6,7 @@
     <meta name="description" content="Texas Hamburger Palace serves fresh, made-to-order burgers and classic Texas favorites in Houston.">
     <title>Texas Hamburger Palace | Houston Burgers</title>
     <link rel="stylesheet" href="styles/home.css">
+    <link rel="stylesheet" href="styles/site-header.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 </head>
 <body>
@@ -150,15 +151,6 @@
     </aside>
 
     <script>
-        const menuToggle = document.querySelector('.menu-toggle');
-        const mainNav = document.querySelector('.main-nav');
-
-        menuToggle.addEventListener('click', () => {
-            const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-            menuToggle.setAttribute('aria-expanded', String(!isOpen));
-            mainNav.classList.toggle('is-open', !isOpen);
-        });
-
         const chatLauncher = document.querySelector('.chat-launcher');
         const chatPanel = document.querySelector('.chat-panel');
         const chatClose = document.querySelector('.chat-close');
@@ -232,5 +224,6 @@
             if (suggestion) submitQuestion(suggestion.dataset.question);
         });
     </script>
+    <script src="site-header.js"></script>
 </body>
 </html>
